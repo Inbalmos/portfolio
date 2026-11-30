@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Inbal Moskovitch Maoz · Product designer</title><meta name="description" content="Product and UX designer in Austin, TX. Case studies: Dojo, Zeover, Chefee and Letterbox. Onboarding, AI products, SaaS and mobile."><meta property="og:title" content="Inbal Moskovitch Maoz · Product designer"><meta property="og:description" content="Product and UX designer in Austin, TX. Case studies: Dojo, Zeover, Chefee and Letterbox. Onboarding, AI products, SaaS and mobile."><meta property="og:type" content="website"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Inbal Moskovitch Maoz · Product designer</title>
 <style>
 @font-face{font-family:"Allo";src:url("Allo.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"DM Sans";src:url("DMSans.woff2") format("woff2");font-weight:100 1000;font-display:swap}
 :root{--paper:#f7f5f0;--ink:#1c1a17;--muted:#34312c;--line:#dedad0;--denim:#5a7a9e;--clay:#c4805a;--hair:#6b3a25;--sage:#8aa57a;--pill:#ece6d9;--serif:"Allo","Helvetica Neue",Arial,sans-serif;--sans:"DM Sans","Helvetica Neue",Arial,sans-serif;--h:min(49vh,510px)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font:300 17px/1.65 var(--sans);overflow-x:hidden}
+body{background:var(--paper) url(img/paper.webp) 0 0/640px;color:var(--ink);font:300 17px/1.65 var(--sans);overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(60,50,35,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(60,50,35,.07) 1px,transparent 1px);background-size:32px 32px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--denim);outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -145,9 +145,46 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--denim);outline-offs
 .robw{display:grid;justify-items:center;gap:6px;padding:12px}.robw img{width:min(100%,360px);height:auto;mix-blend-mode:multiply}.robw small{font-size:13px;color:var(--muted)}
 
 .dph video{display:block;width:100%;height:100%;border-radius:14cqw;object-fit:cover;background:#fff}
+/* v3 refinement: smaller headers, more air, nav at frame top */
+:root{--pt:max(14vh,92px)}
+.proj{justify-content:flex-start;padding-top:var(--pt)}
+.proj h2{font-size:clamp(24px,2.1vw,32px);letter-spacing:-.01em}
+.proj header{margin-bottom:clamp(26px,4.4vh,44px)}
+.meta{font-size:14px}
+.side{justify-content:flex-start;padding-top:calc(var(--pt) + 54px)}
+.card{height:min(52vh,470px);gap:16px;padding:16px;border-radius:24px}
+.tile{border-radius:18px}
+.flow .dph{height:62%}.flow.one .dph{height:68%}
+.bw{width:70%;height:68%}.ndah{width:70%}
+.desc{margin-top:26px}
+@media (max-width:700px){.side{display:none}.proj{padding:7vh 6vw;min-height:auto;justify-content:flex-start}.proj header{margin-bottom:22px}.tile{min-height:300px}.flow .dph{height:70%}.flow.one .dph{height:74%}.bw{width:78%;height:72%}.ndah{width:78%}.workwrap{display:block}}
+.desc{font-size:clamp(14px,1.05vw,16px);line-height:1.6;max-width:40em;margin-top:22px}
+@media (max-width:700px){.desc{font-size:15px}}
 
 .tile .lab{background:rgba(45,42,38,.85)}.stat .n{font-family:var(--serif);font-weight:200;font-variation-settings:"ROND" 100}.bar i{background:var(--clay)}
-@media (max-width:900px){.copy{width:min(420px,52vw);left:6vw}.win{display:none}}
+
+/* about */
+.about{position:relative;z-index:2;padding:12vh 5vw 16vh 230px;min-height:80vh}
+.ab-in{max-width:880px}
+.ab-cv{display:inline-block;margin-top:18px;color:var(--ink);font-weight:500;font-size:15px;text-decoration:none;border-bottom:1px solid var(--clay);padding-bottom:2px}.ab-cv:hover{color:var(--clay)}
+.about h2{font:200 clamp(24px,2.1vw,32px)/1.05 var(--serif);letter-spacing:-.01em}.about h2 b{font-weight:600}
+.ab-lead{margin:18px 0 0;max-width:34em;font-size:clamp(16px,1.25vw,19px);line-height:1.6;color:var(--muted);font-weight:300}
+.ab-body{position:relative;margin-top:26px;max-width:36em;min-height:var(--abh,240px)}
+.ab-body .r{margin:0 0 1em;font-size:clamp(15.5px,1.1vw,17.5px);line-height:1.62;color:var(--ink);font-weight:400;opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease;position:absolute;left:0;right:0;top:0;pointer-events:none}
+.ab-body .r.on{opacity:1;transform:none}
+.ab-line{position:relative;margin-top:28px;height:100px;max-width:780px}
+@keyframes wpop{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+.ab-line svg{position:absolute;left:0;right:0;top:0;width:100%;height:64px;overflow:visible}
+.ab-line .base{fill:none;stroke:#cfc9bb;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.ab-line .bump{opacity:0;fill:rgba(196,128,90,.16);stroke:var(--clay);stroke-width:1.4;vector-effect:non-scaling-stroke;transition:transform .5s cubic-bezier(.3,1.1,.4,1),opacity .3s ease}
+.ab-line.hov .bump{opacity:1}
+.ab-line button{position:absolute;top:44px;opacity:.7;transform:translateX(-50%);background:none;border:0;font:inherit;color:var(--ink);cursor:pointer;text-align:center;padding:14px 12px 8px;min-height:44px;transition:opacity .2s}
+.ab-line button:hover,.ab-line button[aria-selected=true]{opacity:1}
+.ab-line button:before{content:"";position:absolute;left:50%;top:6px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#fffdf8;border:1.2px solid #b9b2a2}
+.ab-line button[aria-selected=true]:before{background:var(--clay);border-color:var(--clay)}
+.ab-line b{display:block;font-size:15px;font-weight:600;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.ab-words.go span,.ab-words.go small{animation:none}.ab-line .bump{transition:none}}
+@media (max-width:700px){.about{padding:8vh 6vw 12vh;min-height:auto}@media (max-width:900px){.copy{width:min(420px,52vw);left:6vw}.win{display:none}}
 @media (max-width:700px){
  .copy{left:6vw;right:6vw;width:auto;top:13vh}
  .fig{left:70vw;--h:min(41vh,410px)}.shadow{left:70vw}.table{display:none}.scroll{bottom:calc(12vh + 1vh)}
@@ -157,12 +194,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--denim);outline-offs
  .proj{padding:6vh 5vw}.card{grid-template-columns:1fr;height:auto}.tile{min-height:320px}.flow .ph{height:62%}.proj header{flex-direction:column;gap:2px}.note{display:none}
 }
 @media (prefers-reduced-motion:reduce){.orb,.flow .ph,.bub,.pcard,.pbtn,.xa,.xb,.mrow,.snd,.bw .in{animation:none!important}.bub,.pcard,.pbtn,.mrow{opacity:1}.xa{opacity:0}.xb{opacity:1}html{scroll-behavior:auto}}
-</style></head>
+</style><meta name="description" content="Product and UX designer in Austin, TX. Case studies: Dojo, Zeover, Chefee and Letterbox. Onboarding, AI products, SaaS and mobile."><meta property="og:title" content="Inbal Moskovitch Maoz · Product designer"><meta property="og:description" content="Product and UX designer in Austin, TX. Case studies: Dojo, Zeover, Chefee and Letterbox. Onboarding, AI products, SaaS and mobile."><meta property="og:type" content="website"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="bt" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
 <section class="hero" aria-label="Introduction">
- <nav class="top" aria-label="Primary"><a class="me" href="#top"><b>Inbal</b> Moskovitch Maoz</a><a href="#work">Work</a><a href="#">About</a><a href="resume.html">Resume</a></nav>
+ <nav class="top" aria-label="Primary"><a class="me" href="#top"><b>Inbal</b> Moskovitch Maoz</a><a href="#work">Work</a><a href="#about">About</a><a href="resume.html">Resume</a></nav>
  <div class="copy" id="top">
   <h1><b>Inbal</b> Moskovitch Maoz</h1>
   <p>I'm a product designer based in Austin, Texas. I design AI products from first sketch to shipped screen, like Dojo, an AI meditation app, and Zeover, a B2B AI platform.</p>
@@ -189,6 +227,21 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--denim);outline-offs
  <nav class="side" aria-label="Projects" id="side"><a href="#dojo">Dojo</a><a href="#zeover">Zeover</a><a href="#chefee">Chefee</a><a href="#letterbox">Letterbox</a></nav>
  <main class="projs"><section class="proj" id="dojo" aria-labelledby="h-dojo"><header><h2 id="h-dojo"><b>Dojo</b> AI meditation app</h2><span class="meta">Dojo · Mobile app · 2025–2026</span></header><div class="card"><div class="tile flow one" style="--t:#e8ebf2" role="img" aria-label="Dojo onboarding screens fading one into the next: welcome, choosing your focus, connecting a wearable, and choosing a plan."><div aria-hidden="true" style="display:contents"><span class="dph cyc"><img src="img/dojo-onb-1-welcome.png" alt="" draggable="false"><img src="img/dojo-onb-3-seek.png" alt="" draggable="false"><img src="img/dojo-onb-4-measure.png" alt="" draggable="false"><img src="img/dojo-onb-7-plan.png" alt="" draggable="false"><i class="k a"></i><i class="k v1"></i><i class="k v2"></i><i class="k p"></i></span></div></div><div class="tile " style="--t:#fbf9f4" role="img" aria-label="Onboarding completion rose from about 1 percent to 36 percent, and paid conversion from about 1 percent to 30 percent."><div aria-hidden="true" style="display:contents"><div class="stat"><div class="n" data-to="36" data-suf="%">36%</div><small>completed onboarding, up from 1%</small><div class="bar"><i data-bar="36"></i></div><div class="n" data-to="30" data-suf="%">30%</div><small>paid conversion, up from 1%</small><div class="bar"><i data-bar="30"></i></div></div></div></div></div><p class="desc">Dojo had plenty of content but no path and no memory of its users, so motivated people left within minutes. I redesigned the core journey: onboarding, the home, the Path and the Sensei, the AI guide. Compared with the onboarding before I joined, completion went from 1% to 36% and paid conversion from 1% to 30%. No discounts.</p><a class="more" href="dojo.html" aria-label="Read the Dojo case study">Read the case study <span aria-hidden="true">→</span></a></section><section class="proj" id="zeover" aria-labelledby="h-zeover"><header><h2 id="h-zeover">Zeover</h2><span class="meta">Zeover · SaaS · 2026</span></header><div class="card"><div class="tile " style="--t:#ebe9f1" role="img" aria-label="The Zeover marketing website scrolling slowly in a browser window."><div aria-hidden="true" style="display:contents"><div class="bw"><div class="bar2"><i></i><i></i><i></i></div><div class="pg real"><img src="img/zeover-site.webp" alt="" draggable="false"></div></div></div></div><div class="tile " style="--t:#fbf9f4" role="img" aria-label="The Zeover product dashboard, intentionally blurred because it is confidential."><div aria-hidden="true" style="display:contents"><div class="ndah"><img src="img/zeover-dashboard-blur.webp" alt="" draggable="false"><span class="ndat"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.4" fill="none"/></svg> Confidential</span></div></div></div></div><p class="desc">Zeover is a SaaS platform that makes AI search visibility something brands can track. I owned the work end to end, from brand identity and marketing site to product design and dashboard architecture, plus a competitive audit that led to new features. Three disconnected data sources became one domain-first decision flow.</p><a class="more" href="zeover.html" aria-label="Read the Zeover case study">Read the case study <span aria-hidden="true">→</span></a></section><section class="proj" id="chefee" aria-labelledby="h-chefee"><header><h2 id="h-chefee"><b>Chefee</b> kitchen robot app</h2><span class="meta">Chefee · Mobile app · 2024</span></header><div class="card"><div class="tile flow one" style="--t:#f3e9e3" role="img" aria-label="A prototype recording of the Chefee pots status screen: switching between pots, a running timer, and the pause all pots dialog."><div aria-hidden="true" style="display:contents"><span class="dph"><video data-rate="0.7" data-loop autoplay muted loop playsinline preload="metadata" poster="img/poster-chefee-status.jpg" src="vid/chefee-status.mp4"></video><i class="k a"></i><i class="k v1"></i><i class="k v2"></i><i class="k p"></i></span></div></div><div class="tile" style="--t:#fbf9f4" role="img" aria-label="The Chefee robot with three pots: three pots, one interface."><div aria-hidden="true" style="display:contents"><div class="robw"><img src="img/chefee-robot.png" alt="" draggable="false"><small>3 pots, one interface</small></div></div></div></div><p class="desc">Chefee is a smart kitchen robot that cooks up to three meals at once. I joined to design the whole app from scratch: robot control, recipe flow, meal planning and trust. The screen mirrors the robot's layout, steps are guided one at a time with inline timers, and AI suggestions act as a co-pilot while the user stays in charge.</p><a class="more" href="chefee.html" aria-label="Read the Chefee case study">Read the case study <span aria-hidden="true">→</span></a></section><section class="proj" id="letterbox" aria-labelledby="h-letterbox"><header><h2 id="h-letterbox"><b>Letterbox</b> document scanning</h2><span class="meta">Letterbox · ShiftUp · Web app · 2024</span></header><div class="card"><div class="tile flow one" style="--t:#e6eee4" role="img" aria-label="A prototype recording of the Letterbox upload flow: choose a file, tag it, assign a client, confirm and send."><div aria-hidden="true" style="display:contents"><span class="dph"><video data-rate="0.7" data-loop autoplay muted loop playsinline preload="metadata" poster="img/poster-letterbox-upload.jpg" src="vid/letterbox-upload.mp4"></video><i class="k a"></i><i class="k v1"></i><i class="k v2"></i><i class="k p"></i></span></div></div><div class="tile flow one" style="--t:#e4ebe3" role="img" aria-label="A prototype recording of Letterbox: uploaded documents, document details, and the client profile."><div aria-hidden="true" style="display:contents"><span class="dph"><video data-rate="0.7" data-loop autoplay muted loop playsinline preload="metadata" poster="img/poster-letterbox-clients.jpg" src="vid/letterbox-clients.mp4"></video><i class="k a"></i><i class="k v1"></i><i class="k v2"></i><i class="k p"></i></span></div></div></div><p class="desc">Letterbox is a document scanning and filing platform for registered agents. The old flow made them pick a client before scanning, at the most critical moment. I flipped it to scan first, tag after, replaced layered overlays with inline fields, and moved frequent actions into the nav bar.</p><a class="more" href="letterbox.html" aria-label="Read the Letterbox case study">Read the case study <span aria-hidden="true">→</span></a></section></main>
 </div>
+<section class="about" id="about" aria-labelledby="h-about"><div class="ab-in">
+ <header><h2 id="h-about"><b>About</b> me</h2></header>
+ <p class="ab-lead">Product and UX designer in Austin, Texas. I design onboarding and AI products, from first concept to live.</p>
+ <div class="ab-body" id="abrows" aria-live="polite">
+  <p class="r r-people" data-r="people">I studied Chinese medicine at Tel Aviv University and practiced for years. Clinical work taught me to listen before I answer.</p>
+  <p class="r r-numbers" data-r="numbers">Before design I spent six years in finance in Tel Aviv, reading data for portfolios and pensions. Numbers taught me to read the data first.</p>
+  <p class="r r-products" data-r="products">I work directly with founders on SaaS and AI products. I ask the uncomfortable questions early, because the wrong assumption in week one becomes a rebuild in week six. I am looking for a mid-level product design role.</p>
+ </div>
+ <div class="ab-line" id="abline" role="tablist" aria-label="Where I come from">
+  <svg viewBox="0 0 600 70" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M0 60H600"/><path class="bump" id="abbump" d="M-90 60C-60 60 -50 18 0 18S60 60 90 60"/></svg>
+  <button role="tab" aria-selected="false" data-i="0" style="left:17%"><b>People</b></button>
+  <button role="tab" aria-selected="false" data-i="1" style="left:50%"><b>Numbers</b></button>
+  <button role="tab" aria-selected="false" data-i="2" style="left:83%"><b>Products</b></button>
+ </div>
+ <a class="ab-cv" href="resume.html">See my resume <span aria-hidden="true">&rarr;</span></a></div></section>
 <div class="dock"><button class="pause" id="pause" aria-pressed="false">Pause motion</button></div>
 
 <script src="paper.js"></script><script src="vid.js"></script>
@@ -250,6 +303,29 @@ const nums=[...document.querySelectorAll('.n[data-to]')],bars=[...document.query
 let vis=false;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe($('dojo'));
 function setAll(k){nums.forEach(n=>n.textContent=(n.dataset.pre||'')+Math.round(n.dataset.to*k)+n.dataset.suf);bars.forEach(b=>b.style.width=(b.dataset.bar*k)+'%')}
 if(reduce){setAll(1)}else{setAll(0);let t0=performance.now();(function loop(now){if(vis&&!pausedNow()){const c=((now-t0)/1000)%6;setAll(c<1.6?1-Math.pow(1-c/1.6,3):(c<5?1:0))}else t0=now-1600;requestAnimationFrame(loop)})(t0)}
+
+/* ---- about: hover a label, the matching lines appear above ---- */
+(function(){
+const line=document.getElementById('abline'),rows=document.getElementById('abrows'),bump=document.getElementById('abbump'),tabs=[...line.querySelectorAll('button')];
+const R={people:rows.querySelector('.r-people'),numbers:rows.querySelector('.r-numbers'),products:rows.querySelector('.r-products')};
+const X=[.17,.5,.83],SHOW=[['people'],['numbers'],['products']];
+/* rows sit in the same box; products shows all three stacked, so reserve that height */
+function stack(keys){let y=0;Object.values(R).forEach(r=>{r.style.top='0px'});keys.forEach(k=>{R[k].style.top=y+'px';y+=R[k].offsetHeight+16})}
+function reserve(){const all=['people','numbers','products'];let y=0;all.forEach(k=>{y+=R[k].offsetHeight+16});rows.style.setProperty('--abh',y+'px')}
+let cur=-1;
+function show(i){cur=i;stack(SHOW[i]);Object.keys(R).forEach(k=>R[k].classList.toggle('on',SHOW[i].includes(k)));line.classList.add('hov');bump.style.transform='translateX('+(X[i]*600)+'px)';tabs.forEach((t,k)=>t.setAttribute('aria-selected',String(k===i)))}
+function clear(){cur=-1;Object.values(R).forEach(r=>r.classList.remove('on'));line.classList.remove('hov');tabs.forEach(t=>t.setAttribute('aria-selected','false'))}
+const hov=matchMedia('(hover:hover)');
+tabs.forEach((t,k)=>{
+ t.addEventListener('mouseenter',()=>{if(hov.matches&&k!==cur)show(k)});
+ t.addEventListener('focus',()=>{if(k!==cur)show(k)});
+ t.addEventListener('click',()=>{if(!hov.matches&&k===cur)clear();else show(k)});
+ t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(k+(e.key==='ArrowRight'?1:2))%3;tabs[n].focus();e.preventDefault()}if(e.key==='Escape')clear()})});
+line.addEventListener('mouseleave',()=>{if(hov.matches)clear()});
+line.addEventListener('focusout',e=>{if(!line.contains(e.relatedTarget))clear()});
+reserve();addEventListener('resize',()=>{reserve();if(cur>=0)stack(SHOW[cur])});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(reserve);
+})();
 const pb=$('pause');pb.onclick=()=>{const p=document.body.classList.toggle('paused');pb.setAttribute('aria-pressed',p);pb.textContent=p?'Play motion':'Pause motion'};
 })();
 </script></body></html>
