@@ -242,7 +242,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--denim);outline-offs
   <button role="tab" aria-selected="false" data-i="2" style="left:83%"><b>Products</b></button>
  </div>
  <a class="ab-cv" href="resume.html">See my resume <span aria-hidden="true">&rarr;</span></a></div></section>
-<div class="dock"><button class="pause" id="pause" aria-pressed="false">Pause motion</button></div>
+
 
 <script src="paper.js"></script><script src="vid.js"></script>
 <script>
@@ -292,7 +292,11 @@ const acts={
   S.pose=1;await c(sleep(250));
   S.pose=0;await c(sleep(100))})
 };
-chips.forEach(b=>b.addEventListener('click',()=>acts[b.dataset.act]()));
+const hoverDev=matchMedia('(hover:hover)');
+chips.forEach(b=>{
+ /* mouse: the sip starts on hover (not again while it is already playing). Touch and keyboard: tap or Enter. */
+ b.addEventListener('mouseenter',()=>{if(hoverDev.matches&&b.getAttribute('aria-pressed')!=='true')acts[b.dataset.act]()});
+ b.addEventListener('click',e=>{if(!hoverDev.matches||e.detail===0)acts[b.dataset.act]()})});
 window.__act=n=>acts[n]();
 if(!reduce){setTimeout(()=>{if(token===0)acts.sip()},3500);setInterval(()=>{if(!pausedNow()&&!document.hidden)acts.sip()},9000)}
 /* ---- work: current project in the side nav, count-up, pause ---- */
@@ -326,6 +330,5 @@ line.addEventListener('focusout',e=>{if(!line.contains(e.relatedTarget))clear()}
 reserve();addEventListener('resize',()=>{reserve();if(cur>=0)stack(SHOW[cur])});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(reserve);
 })();
-const pb=$('pause');pb.onclick=()=>{const p=document.body.classList.toggle('paused');pb.setAttribute('aria-pressed',p);pb.textContent=p?'Play motion':'Pause motion'};
 })();
 </script></body></html>

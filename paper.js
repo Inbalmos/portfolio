@@ -2,7 +2,7 @@
    SOUND_DEFAULT: true = on until the visitor mutes it. Flip to false for silent-by-default. */
 (()=>{
 const SOUND_DEFAULT=true,KEY='inbal-sound';
-let on=SOUND_DEFAULT;try{const v=localStorage.getItem(KEY);if(v!==null)on=v==='1'}catch(e){}
+let on=SOUND_DEFAULT; /* one-time crumple on the Resume link, always on, no toggle button */
 let ctx,buf;
 function init(){if(ctx)return true;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
  ctx=new AC();buf=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);const d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return true}
@@ -38,5 +38,5 @@ document.addEventListener('click',e=>{
  let u;try{u=new URL(a.href,location.href)}catch(x){return}
  if(u.origin!==location.origin||(u.pathname===location.pathname&&u.hash))return;
  e.preventDefault();setTimeout(()=>{location.href=a.href},220)});
-if(document.readyState!=='loading')mount();else addEventListener('DOMContentLoaded',mount);
+/* no mute toggle: mount() is intentionally not called */
 })();
