@@ -350,3 +350,34 @@ html.split:has(body.v6){scroll-snap-type:none}
 .v6 .duo .tile.one img{height:min(50vh,450px)}
 }
 .v6 .sv img[src*="chefee-robot"]{mix-blend-mode:multiply}
+
+/* end of story: Previous / Next links stay clear of the pinned fade and title stack */
+.v6 .fadeb,.v6 .tstack{transition:opacity .3s ease}
+html.endzone .v6 .fadeb,html.endzone .v6 .tstack{opacity:0!important}
+.v6 .pn{position:relative;z-index:6}
+.v6 .sv img[src*="dojo-before-onboarding"]{mix-blend-mode:multiply}
+/* four-screen strips fit the pinned stage without sideways scrolling */
+@media (min-width:960px){html.split .strip:has(li:nth-child(4):last-child){gap:clamp(12px,1.4vw,20px);overflow:visible;padding-inline:clamp(14px,1.6vw,24px)}
+html.split .strip:has(li:nth-child(4):last-child) li{flex:1 1 0;min-width:0;width:auto;gap:14px}
+html.split .strip:has(li:nth-child(4):last-child) .sl{font-size:13px}}
+@media (min-width:960px){html.split .strip:has(li:nth-child(4):last-child) li .ph{height:auto;width:100%}}
+
+/* onboarding clip front and center, old design small and desaturated on the side */
+.fig .tile.bv{display:flex;align-items:flex-end;justify-content:center;gap:clamp(16px,2.4vw,36px);padding:clamp(20px,3vw,40px) clamp(14px,2vw,28px)}
+.bv .bvold{display:flex;flex-direction:column;align-items:center;gap:8px;flex:none}
+.bv .bvold img{display:block;height:clamp(120px,19vh,170px);width:auto;filter:grayscale(1) contrast(.85);opacity:.42}
+.bv .bvold small{font-size:12px;line-height:1.2;color:var(--muted)}
+@media (max-width:760px){.bv .bvold img{height:110px}}
+
+.pick .ph{touch-action:pan-y;-webkit-user-select:none;user-select:none}.pick .ph img{-webkit-user-drag:none;user-drag:none}
+
+/* before/after: no sideways scroll. The new screens are big and sharp, the old one sits beside them at 60% of the height, faded. */
+@media (min-width:960px){
+html.split body.v6 .sv .tile.cmp{--H:min(60vh,540px,34vw);--g:20px;flex-wrap:nowrap;justify-content:center;align-items:flex-end;overflow:visible;scroll-snap-type:none;-webkit-mask-image:none;mask-image:none;gap:20px;padding:6px 0 72px}
+html.split body.v6 .sv .tile.cmp .nw{gap:20px;align-items:flex-end}
+html.split body.v6 .sv .tile.cmp .ph{flex:none;width:auto;height:var(--H);max-height:none;scroll-snap-align:none}
+html.split body.v6 .sv .tile.cmp .ph img{width:100%!important;height:100%!important;max-height:none;object-fit:cover}
+html.split body.v6 .sv .tile.cmp .old{flex:none;width:auto;height:calc(var(--H)*.6);max-height:none;scroll-snap-align:none;filter:grayscale(.9);opacity:.55}
+html.split body.v6 .sv .hint{display:none}
+html.split body.v6 .sv .tile.bv .bvold img{height:clamp(240px,38vh,340px);opacity:.55}
+}

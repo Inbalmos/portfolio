@@ -1,0 +1,24 @@
+/* PREVIEW of the proposed type system. Seven roles, two typefaces. */
+:root{--t-name:56px;--t-h1:80px;--t-h2:32px;--t-h3:24px;--t-lead:18px;--t-body:16px;--t-small:14px;--t-label:12px}
+@media(max-width:700px){:root{--t-name:40px;--t-h1:48px;--t-h2:28px;--t-h3:22px;--t-lead:17px}}
+/* H1 page title */
+html:root body.v6 .hero h1{font-size:var(--t-h1);font-weight:600;line-height:1;letter-spacing:-.02em}
+/* homepage: your name is a lighter display line, smaller than a project title */
+html:root body:has(#about) h1{font-size:var(--t-name);line-height:1.04;letter-spacing:-.02em}
+/* resume: a document, so its page title is a section-size heading and the name stays compact */
+html:root body:not(.v6):not(:has(#about)) h1{font-size:var(--t-h2);line-height:1.1}
+html:root body:not(.v6):not(:has(#about)) h2{font-size:40px;line-height:1.1}
+/* H2 section title */
+html:root body:is(.v6,:has(#about)) h2:not(.st h2),html:root body .pn a{font-size:var(--t-h2);line-height:1.15;letter-spacing:-.01em}
+/* H3 item title */
+html:root body .st-t{font-size:var(--t-h3);font-weight:600;line-height:1.25;letter-spacing:-.01em;margin-bottom:10px}
+/* Lead */
+html:root body .lead,html:root body .hero .sub,html:root body .ab-lead,html:root body p.role,html:root body h3{font-size:var(--t-lead);font-weight:500;line-height:1.5}
+html:root body .brief .tldr{font-size:var(--t-h3);font-weight:400;line-height:1.4}
+/* Body */
+html:root body .it p:not(.lead),html:root body .st p:not(.lead):not(.lab),html:root body .desc,html:root body .ab-body .r,html:root body .ab-line button,html:root body a.more,html:root body a.ab-cv,html:root body .chip,html:root body main p:not(.lead):not(.lab):not(.meta):not(.sub):not(.role):not(.tldr):not(.tip),html:root body li,html:root body p.tx,html:root body p.co{font-size:var(--t-body);font-weight:400;line-height:1.65}
+html:root body a.more,html:root body a.ab-cv,html:root body .ab-line button{font-weight:500}
+/* Small */
+html:root body header nav a,html:root body .back,html:root body .meta,html:root body .tags li,html:root body figcaption,html:root body .hint,html:root body .tstack li,html:root body .ndat,html:root body dd,html:root body .tip,html:root body .scroll,html:root body small,html:root body .when{font-size:var(--t-small);font-weight:400;line-height:1.5}
+/* Label */
+html:root body .lab,html:root body dt,html:root body .pn small,html:root body h4{font-size:var(--t-label);font-weight:500;letter-spacing:.14em;text-transform:uppercase}

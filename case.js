@@ -19,6 +19,11 @@ const pb=document.getElementById('pause');if(pb)pb.onclick=()=>{const p=document
 document.querySelectorAll('[data-pick]').forEach(p=>{const im=[...p.querySelectorAll('img')],bs=[...p.querySelectorAll('.pdots button')],lab=p.dataset.labels.split('|'),pl=p.querySelector('.plabel');let i=0,stop=false,hov=false;
  const show=n=>{i=(n+im.length)%im.length;im.forEach((x,k)=>x.classList.toggle('on',k===i));bs.forEach((b,k)=>b.setAttribute('aria-current',String(k===i)));pl.textContent=lab[i]};
  bs.forEach((b,k)=>b.addEventListener('click',()=>{stop=true;show(k)}));
+ /* swipe the mockup to move between screens; vertical scrolling is left to the browser */
+ const ph=p.querySelector('.ph');if(ph){let sx=0,sy=0,on=false;
+  ph.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;on=true});
+  ph.addEventListener('pointerup',e=>{if(!on)return;on=false;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)*1.4){stop=true;show(i+(dx<0?1:-1))}});
+  ph.addEventListener('pointercancel',()=>{on=false})}
  p.addEventListener('mouseenter',()=>hov=true);p.addEventListener('mouseleave',()=>hov=false);
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(stop||hov||document.hidden||document.body.classList.contains('paused'))return;show(i+1)},3200)});
 
@@ -52,5 +57,10 @@ let tk=0;function fade(){tk=0;if(document.body.classList.contains('v6'))return;c
 const req=()=>{if(!tk)tk=requestAnimationFrame(fade)};addEventListener('scroll',req,{passive:true});addEventListener('resize',req);fade();
 /* hint for screens that scroll sideways */
 function hints(){own.forEach(v=>{if(!v)return;const t=v.querySelector('.tile.cmp');if(!t||v.querySelector('.hint'))return;const h=document.createElement('span');h.className='hint';h.textContent='Scroll sideways for the next screen \u2192';h.hidden=true;v.appendChild(h);const chk=()=>{const more=t.scrollWidth>t.clientWidth+40&&t.scrollLeft<60;h.hidden=!more;t.classList.toggle('more',t.scrollWidth>t.clientWidth+40&&t.scrollLeft+t.clientWidth<t.scrollWidth-8)};t.addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);setTimeout(chk,300);setInterval(chk,700);new ResizeObserver(chk).observe(t)})}
-hints();
+/* hints() is no longer called: the screens no longer scroll sideways */
 })();
+
+/* End of the story: fade out the bottom title stack and gradient as soon as the Previous / Next links come into view, so they are never dimmed. */
+(()=>{const pn=document.querySelector('.pn');if(!pn||!document.body.classList.contains('v6'))return;
+const root=document.documentElement,upd=()=>{root.classList.toggle('endzone',pn.getBoundingClientRect().top<innerHeight-40)};
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()})();
