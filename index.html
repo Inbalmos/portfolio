@@ -169,19 +169,19 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--denim);outline-offs
 .ab-cv{display:inline-block;margin-top:18px;color:var(--ink);font-weight:500;font-size:15px;text-decoration:none;border-bottom:1px solid var(--clay);padding-bottom:2px}.ab-cv:hover{color:var(--clay)}
 .about h2{font:200 clamp(24px,2.1vw,32px)/1.05 var(--serif);letter-spacing:-.01em}.about h2 b{font-weight:600}
 .ab-lead{margin:18px 0 0;max-width:34em;font-size:clamp(16px,1.25vw,19px);line-height:1.6;color:var(--muted);font-weight:300}
-.ab-body{position:relative;margin-top:26px;max-width:36em;min-height:var(--abh,240px)}
+.ab-body{position:relative;margin-top:26px;max-width:36em;min-height:var(--abh,120px);transition:min-height .35s ease}
 .ab-body .r{margin:0 0 1em;font-size:clamp(15.5px,1.1vw,17.5px);line-height:1.62;color:var(--ink);font-weight:400;opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease;position:absolute;left:0;right:0;top:0;pointer-events:none}
 .ab-body .r.on{opacity:1;transform:none}
-.ab-line{position:relative;margin-top:28px;height:100px;max-width:780px}
+.ab-line{position:relative;margin-top:24px;height:100px;max-width:780px}
 @keyframes wpop{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
-.ab-line svg{position:absolute;left:0;right:0;top:0;width:100%;height:64px;overflow:visible}
+.ab-line>svg{position:absolute;left:0;right:0;top:0;width:100%;height:64px;overflow:visible}.ab-line button svg{position:absolute;left:50%;top:2px;width:22px;height:22px;margin-left:-11px;right:auto;stroke:#a39c8b;stroke-width:1.3;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:stroke .4s ease,transform .3s ease}.ab-line button svg circle.bg{fill:#fffdf8;stroke:none}.ab-line button[aria-selected=true] svg{stroke:var(--hc);transform:scale(1.15)}
 .ab-line .base{fill:none;stroke:#cfc9bb;stroke-width:1.2;vector-effect:non-scaling-stroke}
-.ab-line .bump{opacity:0;fill:rgba(196,128,90,.16);stroke:var(--clay);stroke-width:1.4;vector-effect:non-scaling-stroke;transition:transform .5s cubic-bezier(.3,1.1,.4,1),opacity .3s ease}
+.ab-line{--hc:#c4805a;--hf:rgba(196,128,90,.16)}.ab-line[data-c='1']{--hc:#2f7de1;--hf:rgba(47,125,225,.15)}.ab-line[data-c='2']{--hc:#7b5cc4;--hf:rgba(123,92,196,.16)}
+.ab-line .bump{opacity:0;fill:var(--hf);stroke:var(--hc);stroke-width:1.4;vector-effect:non-scaling-stroke;transition:transform .5s cubic-bezier(.3,1.1,.4,1),opacity .3s ease,fill .4s ease,stroke .4s ease}
 .ab-line.hov .bump{opacity:1}
-.ab-line button{position:absolute;top:44px;opacity:.7;transform:translateX(-50%);background:none;border:0;font:inherit;color:var(--ink);cursor:pointer;text-align:center;padding:14px 12px 8px;min-height:44px;transition:opacity .2s}
+.ab-line button{position:absolute;top:44px;opacity:.7;transform:translateX(-50%);background:none;border:0;font:inherit;color:var(--ink);cursor:pointer;text-align:center;padding:28px 12px 8px;min-height:44px;transition:opacity .2s}
 .ab-line button:hover,.ab-line button[aria-selected=true]{opacity:1}
-.ab-line button:before{content:"";position:absolute;left:50%;top:6px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#fffdf8;border:1.2px solid #b9b2a2}
-.ab-line button[aria-selected=true]:before{background:var(--clay);border-color:var(--clay)}
+
 .ab-line b{display:block;font-size:15px;font-weight:600;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.ab-words.go span,.ab-words.go small{animation:none}.ab-line .bump{transition:none}}
 @media (max-width:700px){.about{padding:8vh 6vw 12vh;min-height:auto}@media (max-width:900px){.copy{width:min(420px,52vw);left:6vw}.win{display:none}}
@@ -236,10 +236,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--denim);outline-offs
   <p class="r r-products" data-r="products">I work directly with founders on SaaS and AI products. I ask the uncomfortable questions early, because the wrong assumption in week one becomes a rebuild in week six. I am looking for a mid-level product design role.</p>
  </div>
  <div class="ab-line" id="abline" role="tablist" aria-label="Where I come from">
-  <svg viewBox="0 0 600 70" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M0 60H600"/><path class="bump" id="abbump" d="M-90 60C-60 60 -50 18 0 18S60 60 90 60"/></svg>
-  <button role="tab" aria-selected="false" data-i="0" style="left:17%"><b>People</b></button>
-  <button role="tab" aria-selected="false" data-i="1" style="left:50%"><b>Numbers</b></button>
-  <button role="tab" aria-selected="false" data-i="2" style="left:83%"><b>Products</b></button>
+  <svg class="gr" viewBox="0 0 600 70" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M0 60H600"/><path class="bump" id="abbump" d="M-56 60C-38 60 -26 4 0 4S38 60 56 60"/></svg>
+  <button role="tab" aria-selected="false" data-i="0" style="left:17%"><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="bg" cx="11" cy="11" r="11"/><circle cx="11" cy="7.5" r="3"/><path d="M5 18c0-3.6 2.7-5.6 6-5.6s6 2 6 5.6"/></svg><b>People</b></button>
+  <button role="tab" aria-selected="false" data-i="1" style="left:50%"><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="bg" cx="11" cy="11" r="11"/><path d="M8.5 5l-1.4 12M14.5 5l-1.4 12M4.5 8.6h13M3.9 13.4h13"/></svg><b>Numbers</b></button>
+  <button role="tab" aria-selected="false" data-i="2" style="left:83%"><svg viewBox="0 0 22 22" aria-hidden="true"><circle class="bg" cx="11" cy="11" r="11"/><path d="M11 3.5l6.6 3.8v7.6L11 18.7l-6.6-3.8V7.3zM4.4 7.3L11 11l6.6-3.7M11 11v7.7"/></svg><b>Products</b></button>
  </div>
  <a class="ab-cv" href="resume.html">See my resume <span aria-hidden="true">&rarr;</span></a></div></section>
 
@@ -315,20 +315,18 @@ const R={people:rows.querySelector('.r-people'),numbers:rows.querySelector('.r-n
 const X=[.17,.5,.83],SHOW=[['people'],['numbers'],['products']];
 /* rows sit in the same box; products shows all three stacked, so reserve that height */
 function stack(keys){let y=0;Object.values(R).forEach(r=>{r.style.top='0px'});keys.forEach(k=>{R[k].style.top=y+'px';y+=R[k].offsetHeight+16})}
-function reserve(){const all=['people','numbers','products'];let y=0;all.forEach(k=>{y+=R[k].offsetHeight+16});rows.style.setProperty('--abh',y+'px')}
+function reserve(){if(cur<0)return;rows.style.setProperty('--abh',R[SHOW[cur][0]].offsetHeight+'px')}
 let cur=-1;
-function show(i){cur=i;stack(SHOW[i]);Object.keys(R).forEach(k=>R[k].classList.toggle('on',SHOW[i].includes(k)));line.classList.add('hov');bump.style.transform='translateX('+(X[i]*600)+'px)';tabs.forEach((t,k)=>t.setAttribute('aria-selected',String(k===i)))}
+function show(i){cur=i;stack(SHOW[i]);reserve();Object.keys(R).forEach(k=>R[k].classList.toggle('on',SHOW[i].includes(k)));line.classList.add('hov');line.dataset.c=i;bump.style.transform='translateX('+(X[i]*600)+'px)';tabs.forEach((t,k)=>t.setAttribute('aria-selected',String(k===i)))}
 function clear(){cur=-1;Object.values(R).forEach(r=>r.classList.remove('on'));line.classList.remove('hov');tabs.forEach(t=>t.setAttribute('aria-selected','false'))}
 const hov=matchMedia('(hover:hover)');
 tabs.forEach((t,k)=>{
  t.addEventListener('mouseenter',()=>{if(hov.matches&&k!==cur)show(k)});
  t.addEventListener('focus',()=>{if(k!==cur)show(k)});
- t.addEventListener('click',()=>{if(!hov.matches&&k===cur)clear();else show(k)});
- t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(k+(e.key==='ArrowRight'?1:2))%3;tabs[n].focus();e.preventDefault()}if(e.key==='Escape')clear()})});
-line.addEventListener('mouseleave',()=>{if(hov.matches)clear()});
-line.addEventListener('focusout',e=>{if(!line.contains(e.relatedTarget))clear()});
-reserve();addEventListener('resize',()=>{reserve();if(cur>=0)stack(SHOW[cur])});
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(reserve);
+ t.addEventListener('click',()=>show(k));
+ t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(k+(e.key==='ArrowRight'?1:2))%3;tabs[n].focus();e.preventDefault()}})});
+reserve();show(0);addEventListener('resize',()=>{reserve();if(cur>=0)stack(SHOW[cur])});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{reserve();stack(SHOW[cur])});
 })();
 })();
 </script></body></html>
