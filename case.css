@@ -381,3 +381,24 @@ html.split body.v6 .sv .tile.cmp .old{flex:none;width:auto;height:calc(var(--H)*
 html.split body.v6 .sv .hint{display:none}
 html.split body.v6 .sv .tile.bv .bvold img{height:clamp(240px,38vh,340px);opacity:.55}
 }
+
+/* phone: new screens much bigger, old design small and faded above them */
+@media (max-width:959px){
+html body.v6 .fig .tile .ph{height:auto;width:min(72vw,300px)}
+html body.v6 .fig .tile.cmp{gap:16px;padding:22px 8px 28px}
+html body.v6 .cmp .arr{display:none}
+html body.v6 .cmp .cs{align-items:center}
+html body.v6 .cmp .old{height:clamp(120px,34vw,150px);width:auto;filter:grayscale(.9);opacity:.55}
+html body.v6 .cmp .nw{gap:12px;align-items:flex-end;justify-content:center}
+html body.v6 .cmp .nw .ph{width:min(41vw,205px)}
+html body.v6 .cmp .nw .ph:only-child{width:min(72vw,300px)}
+html body.v6 .fig .tile.bv{flex-direction:column;align-items:center;gap:14px}
+html body.v6 .tile.bv .bvold img{height:clamp(120px,34vw,150px);opacity:.55}
+}
+
+/* confidential product screens: a blurred stack, the dashboard in front */
+html body.v6 .fig .tile.ndastack,html body.v6 .sv .tile.ndastack{padding-top:clamp(56px,16vw,96px);overflow:visible}
+.ndastack .ndaw{isolation:isolate;max-width:560px;width:calc(100% - 13%);margin:0 13% 0 0}
+.ndastack .ndab{position:absolute;left:0;top:0;width:100%;height:100%;z-index:calc(-1*var(--k));border-radius:14px;object-fit:cover;box-shadow:0 10px 22px -12px rgba(43,31,69,.35);transform:translate(calc(var(--k)*4.4%),calc(var(--k)*-7%));filter:brightness(calc(1 - var(--k)*.08)) saturate(.9)}
+/* App Store tile: image fills the bezel, no black gap */
+html body.v6 .fig .tile.one .ph img{width:calc(100% + 3.6cqw)!important;height:calc(100% + 3.6cqw)!important;margin:-1.8cqw!important;max-width:none!important;border-radius:15cqw}
