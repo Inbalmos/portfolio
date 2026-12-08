@@ -16,7 +16,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--denim);outline-offs
 .top a{color:var(--muted);text-decoration:none}.top a:hover{color:var(--ink)}.top .me{font:300 20px var(--serif);font-variation-settings:"ROND" 100;color:var(--ink);margin-right:8px}.top .me b{font-weight:700}.top a{color:var(--muted)}
 /* hero */
 .hero{position:relative;height:100vh;height:100dvh;min-height:560px;overflow:hidden;z-index:1}
-.copy{position:absolute;left:8vw;top:17vh;z-index:5;width:min(500px,40vw)}
+.copy .tip{margin-top:12px;font-size:13px;color:#55504a}
+.copy{position:absolute;left:8vw;top:17vh;z-index:5;width:min(590px,44vw)}
 .copy h1{font:200 clamp(34px,3.6vw,54px)/1.05 var(--serif);font-variation-settings:"ROND" 100;color:var(--ink);margin-bottom:18px;letter-spacing:-.01em}.copy h1 b{font-weight:600}
 .copy p{color:var(--muted);font-weight:300;font-size:clamp(16px,1.3vw,19px)}
 .copy .free{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:var(--muted)}
@@ -28,10 +29,25 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--denim);outline-offs
 .chip[aria-pressed=true] .ic{background:#efe3cf}
 .chip:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.chip .ic,.chip svg{transition:none}.chip:hover svg,.chip:focus-visible svg{transform:none}}
-.copy .tip{margin-top:12px;font-size:13px;color:#55504a}
 .floor{position:absolute;left:0;right:0;bottom:0;height:12vh;background:#ece9e1;border-top:1px solid #d3cfc3;z-index:2}
 .floor:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 170px,rgba(110,90,60,.12) 170px 171px)}
-.fig{position:absolute;left:64vw;bottom:calc(12vh - 2.4vh);height:var(--h);width:calc(var(--h)*198/654);transform:translateX(-50%);z-index:4;filter:url(#boil)}
+.fig{position:absolute;left:64vw;bottom:calc(12vh - 2.4vh);height:var(--h);width:calc(var(--h)*198/654);transform:translateX(-50%);transform-origin:50% 100%;z-index:4;filter:url(#boil)}
+.fig.gone{visibility:hidden}
+.fig .legs{left:0;top:0;width:100%;height:100%;visibility:hidden;clip-path:inset(47.7% 0 0 0);transform-origin:50% 47.7%}
+.fig.walk .legs{visibility:visible}.fig.walk .body{clip-path:inset(0 0 50.8% 0)}
+.fig,.ramen{--k:calc(var(--h)*.66/654)}
+.ramen{--sx:64vw;position:absolute;left:min(calc(var(--sx) - 256*var(--k)),calc(100vw - 706*var(--k) - 6px));bottom:calc(12vh - 2.4vh - 30*var(--k));width:calc(706*var(--k));height:calc(800*var(--k));z-index:4;filter:url(#boil)}
+.bike{--sx:64vw;--k:calc(var(--h)*.36/654);transform-origin:50% 99.5%;position:absolute;left:min(calc(var(--sx) - 446*var(--k)),calc(100vw - 892*var(--k) - 6px));bottom:calc(12vh - 1.8vh - 5*var(--k));width:calc(892*var(--k));height:calc(1001*var(--k));z-index:4;filter:url(#boil)}
+.bike img{position:absolute;inset:0;width:100%;height:100%;visibility:hidden;user-select:none;-webkit-user-drag:none}
+.bike[data-f='-1']{visibility:hidden}.bike[data-f='0'] .b0,.bike[data-f='1'] .b1,.bike[data-f='2'] .b2{visibility:visible}
+.bike.in{animation:rpop .34s steps(2,end)}@media (prefers-reduced-motion:reduce){.bike.in{animation:none}}
+.floor:before{background-position:var(--fo,0px) 0}
+.hills{position:absolute;left:0;right:0;bottom:12vh;height:10vh;width:100%;z-index:2;pointer-events:none;overflow:visible}
+.hang{--H:min(27.6vh,240px);--k:calc(var(--h)*.66/654);position:absolute;top:0;left:calc(64vw + min(135px,11vw));width:calc(var(--H)*.2587);height:calc(90.4vh - 685*var(--k) + var(--H)*.1265);margin-left:calc(var(--H)*-.1294);z-index:3;transform-origin:50% 0;visibility:hidden;pointer-events:none}.hang:before{content:'';position:absolute;left:50%;top:0;height:calc(100% - var(--H) + 2px);width:1.3px;margin-left:-.65px;background:#8c7e74}.hang img{position:absolute;left:0;bottom:0;width:100%;height:var(--H);display:block;user-select:none;-webkit-user-drag:none}
+.ramen img{position:absolute;inset:0;width:100%;height:100%;visibility:hidden;user-select:none;-webkit-user-drag:none}
+.ramen[data-f='-1']{visibility:hidden}.ramen[data-f='0'] .r0,.ramen[data-f='1'] .r1,.ramen[data-f='2'] .r2{visibility:visible}
+@keyframes rpop{from{transform:translateY(7px)}to{transform:none}}.ramen.in{animation:rpop .34s steps(2,end)}
+@media (prefers-reduced-motion:reduce){.ramen.in{animation:none}}
 .fig img{position:absolute;display:block;user-select:none;-webkit-user-drag:none}
 .fig .body{left:0;top:0;width:100%;height:100%}
 .fig .sip,.fig .mid{left:calc(-100%*14/198);top:0;width:calc(100%*226/198);height:100%;visibility:hidden}
@@ -187,7 +203,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--denim);outline-offs
 @media (max-width:700px){.about{padding:8vh 6vw 12vh;min-height:auto}@media (max-width:900px){.copy{width:min(420px,52vw);left:6vw}.win{display:none}}
 @media (max-width:700px){
  .copy{left:6vw;right:6vw;width:auto;top:13vh}
- .fig{left:70vw;--h:min(41vh,410px)}.shadow{left:70vw}.table{display:none}.scroll{bottom:calc(12vh + 1vh)}
+ .fig,.ramen,.bike{--h:min(41vh,410px)}.bike{--sx:70vw;--k:calc(var(--h)*.3/654)}.fig{left:70vw}.ramen{--sx:70vw}.hang{display:none}.ramen{--k:calc(var(--h)*.56/654)}.shadow{left:70vw}.table{display:none}.scroll{bottom:calc(12vh + 1vh)}
  .workwrap{grid-template-columns:1fr}
  .side{position:sticky;height:auto;flex-direction:row;overflow-x:auto;padding:10px 5vw;background:var(--paper);z-index:10;gap:6px;border-bottom:1px solid var(--line)}
  .side a{white-space:nowrap;padding:8px 12px;border:1px solid var(--line);border-radius:999px;opacity:1}.side a[aria-current=true]:before{display:none}.side a[aria-current=true]{background:#efe3cf}
@@ -206,11 +222,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--denim);outline-offs
   <p>I'm a product designer based in Austin, Texas. I design AI products from first sketch to shipped screen, like Dojo, an AI meditation app, and Zeover, a B2B AI platform.</p>
   <div class="free"><span>Between pixels,</span>
    <button class="chip" data-act="sip" aria-pressed="false"><span class="ic"><svg viewBox="0 0 26 26"><path d="M5 9h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.3 2.3 0 0 1 0 4.6H17"/><path d="M9 4c-1 1.2 1 2 0 3.2M13 4c-1 1.2 1 2 0 3.2"/></svg></span>sip coffee</button>
+   <button class="chip" data-act="ramen" aria-pressed="false"><span class="ic"><svg viewBox="0 0 26 26"><path d="M3.5 12h19a9.5 9.5 0 0 1-19 0z"/><path d="M9.5 22.5h7"/><path d="M13 9.5L19.5 2.5M16.5 10L22.5 4.5"/></svg></span>slurp ramen</button>
+   <button class="chip" data-act="bike" aria-pressed="false"><span class="ic"><svg viewBox="0 0 26 26"><circle cx="6" cy="17" r="4.3"/><circle cx="20" cy="17" r="4.3"/><path d="M6 17l4.2-8.5h6.3l3.5 8.5M10.2 8.5l4.8 8.5M9 6h3.2M16.5 8.5l-1-3h-2.6"/></svg></span>ride bike</button>
   </div>
-  <p class="tip">she is on her coffee break</p>
+  <p class="tip" id="tip">she is on her coffee break</p>
  </div>
  <div class="shadow" aria-hidden="true"></div>
  <div class="fig" id="fig" role="img" aria-label="Illustration of Inbal in a cream fleece jacket and jeans, holding a mug of coffee.">
+  <img class="legs" id="legs" src="body.png" alt="" draggable="false">
   <img class="body" src="body.png" alt="" draggable="false">
   <img class="head" id="head" src="head.png" alt="" draggable="false">
   <img class="arm" id="arm" src="arm.png" alt="" draggable="false">
@@ -218,6 +237,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--denim);outline-offs
   <img class="sip" src="sip.png" alt="" draggable="false">
   <svg class="steam" id="steam" viewBox="0 0 30 50" aria-hidden="true"><path d="M9 48c-6-8 6-12 0-20s6-12 0-20M20 48c-6-8 6-12 0-20s6-12 0-20" fill="none" stroke="#9a948a" stroke-width="1.6" stroke-linecap="round"/></svg>
  </div>
+ <div class="hang" id="hang" aria-hidden="true"><img src="poster-hang.webp" alt="" draggable="false"></div>
+ <div class="ramen" id="ramen" data-f="-1" aria-hidden="true"><img class="r0" src="ramen-1.webp" alt="" draggable="false"><img class="r1" src="ramen-2.webp" alt="" draggable="false"><img class="r2" src="ramen-3.webp" alt="" draggable="false"></div>
+ <div class="bike" id="bike" data-f="-1" aria-hidden="true"><img class="b0" src="bike-1.webp" alt="" draggable="false"><img class="b1" src="bike-2.webp" alt="" draggable="false"><img class="b2" src="bike-3.webp" alt="" draggable="false"></div>
+ <svg class="hills" id="hills" aria-hidden="true" preserveAspectRatio="none"><path id="hf" fill="#ece9e1"/><path id="hl" fill="none" stroke="#d3cfc3" stroke-width="1"/></svg>
  <div class="floor" aria-hidden="true"></div>
  <a class="scroll" href="#work">scroll for work <span aria-hidden="true">↓</span></a>
  <div class="sr" role="status" aria-live="polite" id="status"></div>
@@ -251,7 +274,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 /* ---- flip-book clock: everything is drawn "on threes" at 8 fps ---- */
 const FPS=6;let seed=1;
-const S={head:0,headY:0,arm:0,steam:.7,pose:0};
+const S={head:0,headY:0,arm:0,steam:.7,pose:0,wx:0,walk:0,flip:0,scene:-1,bike:-1,bikeOn:0};
 const T={...S};
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const tweens=[];
@@ -270,7 +293,26 @@ function render(t){
  $('head').style.transform=`translateY(${(S.headY+Math.round(breathe)*.4).toFixed(2)}px) rotate(${q(S.head)}deg)`;
  $('arm').style.transform=`rotate(${q(S.arm)}deg)`;
  $('fig').classList.toggle('p1',S.pose===1);$('fig').classList.toggle('p2',S.pose===2);
- $('steam').style.opacity=(S.pose>0?0:S.steam).toFixed(2);
+ const ph=(tick%6)/6*Math.PI*2,sw=S.walk?Math.sin(ph)*4:0,bob=S.walk?-Math.abs(Math.sin(ph))*3:0,lean=S.walk?1.3:0,fl=S.flip?-1:1;
+ $('fig').style.transform=`translateX(-50%) translate(${S.wx.toFixed(1)}px,${bob.toFixed(1)}px) scaleX(${fl}) rotate(${lean}deg)`;
+ {const hg=$('hang'),on=S.scene>=0;if(on&&!hg._on)hg._t0=t;hg._on=on;hg.style.visibility=on?'visible':'hidden';
+  if(on){const a=t-hg._t0,rn=Math.sin(tick*12.9898)*43758.5453,j=(rn-Math.floor(rn)-.5)*1.4,amp=(reduce?0:1)*(1.8+4.5*Math.exp(-a/1.5)),
+   ang=amp*(.7*Math.sin(a*7)+.3*Math.sin(a*11.3+1.3))+j*(reduce?0:1),y=-Math.max(0,1-a/.5)*90*(reduce?0:1);
+   hg.style.transform=`translateY(${y.toFixed(0)}px) rotate(${ang.toFixed(1)}deg)`}}
+ $('legs').style.transform=`rotate(${sw.toFixed(2)}deg)`;
+ $('fig').classList.toggle('walk',!!S.walk);$('fig').classList.toggle('gone',S.scene>=0||S.bike>=0||!!S.bikeOn);
+ $('ramen').dataset.f=S.scene;
+ if(S.bikeOn){S.bike=[0,1,2,1][tick%4]}$('bike').dataset.f=S.bikeOn?S.bike:-1;document.querySelector('.floor').style.setProperty('--fo',(S.bikeOn&&!reduce?-((tick*26)%171):0)+'px');
+ {if(S.bikeOn&&!S._bon)S._bt0=t;S._bon=S.bikeOn;const age=t-(S._bt0||t),env=(S.bikeOn&&!reduce)?Math.max(0,Math.min(1,age/.9,(6.5-age)/.9)):0,
+  Hs=document.getElementById('hills'),Wd=innerWidth,Hh=Hs.getBoundingClientRect().height||80,A=env*innerHeight*.055,LAM=520,off=tick*26,
+  hh=x=>A*(.5+.5*Math.sin(2*Math.PI*(x+off)/LAM)),
+  bx=$('bike').getBoundingClientRect(),cx=bx.left+bx.width*.5;
+  if(S.bikeOn||S._hon){let pf='M0 '+Hh,pl='';for(let x=0;x<=Wd+20;x+=20){const y=Hh-hh(x);pf+=' L'+x+' '+y.toFixed(1);pl+=(x?' L':'M')+x+' '+y.toFixed(1)}
+   $('hf').setAttribute('d',pf+' L'+(Wd+20)+' '+Hh+' Z');$('hl').setAttribute('d',pl);Hs.setAttribute('viewBox','0 0 '+Wd+' '+Hh);S._hon=env>0}
+  const h0=hh(cx),sl=(hh(cx+6)-hh(cx-6))/12,ang=-Math.atan(sl)*180/Math.PI;
+  $('bike').style.transform=S.bikeOn?`translateY(${(-h0).toFixed(1)}px) rotate(${ang.toFixed(1)}deg)`:''}
+ const shd=document.querySelector('.shadow');shd.style.transform=`translateX(-50%) translateX(${S.wx.toFixed(1)}px)`;shd.style.opacity=(S.scene>=0||S.bikeOn)?0:1;
+ $('steam').style.opacity=((S.pose>0||S.walk||S.scene>=0||S.bikeOn)?0:S.steam).toFixed(2);
  $('steam').style.transform=`translateY(${(-((tick%6)*1.2)).toFixed(1)}px)`;
   if(!reduce&&!pausedNow()&&tick%3===0){seed=(seed%9)+1;$('bt').setAttribute('seed',seed)}
 }
@@ -284,8 +326,42 @@ async function run(name,label,fn){const my=++token;
  const chk=async p=>{await p;if(my!==token)throw CANCEL};
  try{await fn(chk)}catch(e){if(e!==CANCEL)throw e;return}
  chips.forEach(c=>c.setAttribute('aria-pressed','false'));$('status').textContent=''}
+
+const figX=()=>{const r=$('fig').getBoundingClientRect();return r.left+r.width/2-S.wx};
+function seatDelta(){const r=$('fig').getBoundingClientRect(),headX=(r.left+r.width/2-S.wx)+(80-99)/198*r.width,rr=$('ramen').getBoundingClientRect();return rr.left+rr.width*252/724-headX}
+let inRamen=false;
+const tip=$('tip'),TIP0=tip.textContent;
+async function walkTo(c,x,flip){const d=Math.abs(x-S.wx);S.flip=flip?1:0;S.walk=1;await c(go('wx',x,Math.max(700,Math.min(2400,d*7))));S.walk=0;S.flip=0}
+async function ensureHome(c){
+ if(S.bikeOn){S.bikeOn=0;S.bike=-1;tip.textContent=TIP0}
+ if(S.scene>=0){S.scene=-1;tip.textContent=TIP0}
+ if(Math.abs(S.wx)>1){await walkTo(c,0,S.wx>0)}
+ S.walk=0;S.flip=0;S.wx=0}
 const acts={
+ bike:()=>run('bike','She goes for a bike ride.',async c=>{
+  inRamen=true;
+  try{
+   await ensureHome(c);S.pose=0;S.arm=0;
+   S.bikeOn=1;tip.textContent='she is out for a ride';
+   const r=$('bike');r.classList.remove('in');void r.offsetWidth;r.classList.add('in');
+   await c(sleep(6500));
+   S.bikeOn=0;S.bike=-1;tip.textContent=TIP0;
+  }finally{inRamen=false}}),
+ ramen:()=>run('ramen','She walks over and eats ramen.',async c=>{
+  inRamen=true;
+  try{
+   await ensureHome(c);S.pose=0;S.arm=0;
+   S.scene=1;tip.textContent='she is on her ramen break';
+   const r=$('ramen');r.classList.remove('in');void r.offsetWidth;r.classList.add('in');
+   await c(sleep(900));
+   for(let n=0;n<2;n++){
+    S.scene=2;await c(sleep(350));
+    S.scene=0;await c(sleep(750));
+    S.scene=1;await c(sleep(n?700:900))}
+   S.scene=-1;tip.textContent=TIP0;
+  }finally{inRamen=false}}),
  sip:()=>run('sip','She sips her coffee.',async c=>{
+  await ensureHome(c);
   /* long hold with steam, then a quick sip: rest, mid, lips, mid, rest */
   S.pose=1;await c(sleep(250));
   S.pose=2;await c(sleep(750));
@@ -298,7 +374,7 @@ chips.forEach(b=>{
  b.addEventListener('mouseenter',()=>{if(hoverDev.matches&&b.getAttribute('aria-pressed')!=='true')acts[b.dataset.act]()});
  b.addEventListener('click',e=>{if(!hoverDev.matches||e.detail===0)acts[b.dataset.act]()})});
 window.__act=n=>acts[n]();
-if(!reduce){setTimeout(()=>{if(token===0)acts.sip()},3500);setInterval(()=>{if(!pausedNow()&&!document.hidden)acts.sip()},9000)}
+if(!reduce){setTimeout(()=>{if(token===0)acts.sip()},3500);setInterval(()=>{if(!pausedNow()&&!document.hidden&&!inRamen)acts.sip()},9000)}
 /* ---- work: current project in the side nav, count-up, pause ---- */
 const links=[...document.querySelectorAll('#side a')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.setAttribute('aria-current',String(a.getAttribute('href')==='#'+e.target.id)))}),{rootMargin:'-45% 0px -45% 0px'});
