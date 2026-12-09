@@ -339,16 +339,16 @@ async function ensureHome(c){
  if(Math.abs(S.wx)>1){await walkTo(c,0,S.wx>0)}
  S.walk=0;S.flip=0;S.wx=0}
 const acts={
- bike:()=>run('bike','She goes for a bike ride.',async c=>{
+ bike:(hold)=>run('bike','She goes for a bike ride.',async c=>{
   inRamen=true;
   try{
    await ensureHome(c);S.pose=0;S.arm=0;
    S.bikeOn=1;tip.textContent='she is out for a ride';
    const r=$('bike');r.classList.remove('in');void r.offsetWidth;r.classList.add('in');
-   await c(sleep(6500));
+   await c(sleep(hold?6e4:6500));
    S.bikeOn=0;S.bike=-1;tip.textContent=TIP0;
   }finally{inRamen=false}}),
- ramen:()=>run('ramen','She walks over and eats ramen.',async c=>{
+ ramen:(hold)=>run('ramen','She walks over and eats ramen.',async c=>{
   inRamen=true;
   try{
    await ensureHome(c);S.pose=0;S.arm=0;
@@ -359,23 +359,30 @@ const acts={
     S.scene=2;await c(sleep(350));
     S.scene=0;await c(sleep(750));
     S.scene=1;await c(sleep(n?700:900))}
+   if(hold)await c(sleep(6e4));
    S.scene=-1;tip.textContent=TIP0;
   }finally{inRamen=false}}),
- sip:()=>run('sip','She sips her coffee.',async c=>{
+ sip:(hold)=>run('sip','She sips her coffee.',async c=>{
   await ensureHome(c);
   /* long hold with steam, then a quick sip: rest, mid, lips, mid, rest */
   S.pose=1;await c(sleep(250));
   S.pose=2;await c(sleep(750));
   S.pose=1;await c(sleep(250));
-  S.pose=0;await c(sleep(100))})
+  S.pose=0;await c(sleep(100));
+  if(hold)await c(sleep(6e4))})
 };
 const hoverDev=matchMedia('(hover:hover)');
 chips.forEach(b=>{
  /* mouse: the sip starts on hover (not again while it is already playing). Touch and keyboard: tap or Enter. */
- b.addEventListener('mouseenter',()=>{if(hoverDev.matches&&b.getAttribute('aria-pressed')!=='true')acts[b.dataset.act]()});
- b.addEventListener('click',e=>{if(!hoverDev.matches||e.detail===0)acts[b.dataset.act]()})});
+ b.addEventListener('mouseenter',()=>{if(hoverDev.matches&&b.getAttribute('aria-pressed')!=='true'){auto=false;acts[b.dataset.act]()}});
+ b.addEventListener('click',e=>{auto=false;if(!hoverDev.matches||e.detail===0)acts[b.dataset.act]()})});
 window.__act=n=>acts[n]();
-if(!reduce){setTimeout(()=>{if(token===0)acts.sip()},3500);setInterval(()=>{if(!pausedNow()&&!document.hidden&&!inRamen)acts.sip()},9000)}
+/* default: cycle coffee, ramen, bike every 5.5 s so the chips read as buttons. Any hover or tap on a chip ends the cycle. */
+let auto=!reduce;const order=['sip','ramen','bike'];let ai=0;
+function cycle(){if(!auto)return;if(!document.hidden&&!pausedNow())acts[order[ai++%3]](true);setTimeout(cycle,5500)}
+if(auto)setTimeout(cycle,3500);
+/* once the cycle has ended, coffee sipping carries on by itself whenever she is back at home */
+if(!reduce)setInterval(()=>{if(!auto&&!pausedNow()&&!document.hidden&&!inRamen)acts.sip()},9000);
 /* ---- work: current project in the side nav, count-up, pause ---- */
 const links=[...document.querySelectorAll('#side a')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.setAttribute('aria-current',String(a.getAttribute('href')==='#'+e.target.id)))}),{rootMargin:'-45% 0px -45% 0px'});
